@@ -24,7 +24,7 @@ public class PatientController {
     @Operation(summary = "Listar pacientes")
     public ResponseEntity<ApiResponseDTO<List<Patient>>> list() {
         List<Patient> patients = patientService.findAll();
-        if (patients.isEmpty()) return ResponseEntity.status(HttpStatus.NO_CONTENT).body(new ApiResponseDTO<>(false, 204, "Sin pacientes", null, 0L));
+        if (patients.isEmpty()) return ResponseEntity.ok(new ApiResponseDTO<>(true, 200, "Sin pacientes registrados", patients, 0L));
         return ResponseEntity.ok(new ApiResponseDTO<>(true, 200, "OK", patients, (long) patients.size()));
     }
 
